@@ -1,0 +1,9 @@
+Fonts in this folder
+
+- Jost (Light 300), by Owen Earl (indestructible type*)
+- DM Sans (Light 300, Regular 400), by Colophon Foundry, Jonny Pinhorn and Indian Type Foundry
+- DM Mono (Regular 400), by Colophon Foundry
+
+All three families are licensed under the SIL Open Font License, Version 1.1.
+The full licence text is at https://openfontlicense.org/open-font-license-official-text/
+These files are the Latin subsets, self-hosted unmodified as WOFF2.
