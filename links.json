@@ -1,0 +1,5 @@
+[
+  { "label": "LinkedIn", "meta": "Profile", "url": "https://www.linkedin.com/in/amithash", "enabled": true },
+  { "label": "AI Safety Tracker", "meta": "Project", "url": "https://aisafetytracker.com", "enabled": false },
+  { "label": "AI Safety Toolkit", "meta": "Project", "url": "", "enabled": false }
+]
