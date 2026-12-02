@@ -35,7 +35,7 @@ http://localhost:8000/.
 
 ## Change the email address
 
-Search `index.html` for `amithash@amithash.com`; it appears once, as both the `mailto:`
+Search `index.html` for `hello@amithash.com`; it appears once, as both the `mailto:`
 link and its text.
 
 ## Replace the portrait
