@@ -129,7 +129,7 @@ async function start(el, index) {
   const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: "low-power" });
   if (!gl) return;
   const name = el.dataset.cloud;
-  const [image, depth] = await Promise.all([load(img.currentSrc || img.src), load(`/img/cloud/${name}-depth.png`)]);
+  const [image, depth] = await Promise.all([load(img.currentSrc || img.src), load(`/img/cloud/${name}-depth.png?v=4`)]);
   const prog = gl.createProgram();
   for (const [type, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) {
     const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
