@@ -1,8 +1,16 @@
 # Amithash Kankanallu
 
-> Engineer turned executive working on AI safety, AI governance and responsible AI in global banking, based in London. Creator of the AI Safety Tracker. "Signal over noise. In machines and in minds."
+> Engineer turned executive working across AI strategy, enterprise AI enablement, AI governance and risk, AI safety, and AI policy and regulation in global banking, based in London. Creator of the AI Safety Tracker. "Signal over noise. In machines and in minds."
 
-Amithash Kankanallu leads AI governance and safety work in global banking. Before that he spent a decade building machine perception.
+Amithash Kankanallu helps large organisations adopt artificial intelligence and stay in control of it. He is an engineer first: a decade building machine learning systems for perception (sensor fusion, LiDAR, computer vision), and a US patent in sensor fusion. He works on the technical questions of AI safety, from model misalignment to the control of agentic AI, as well as the strategic ones.
+
+## Areas of work
+
+- AI strategy
+- Enterprise AI enablement
+- AI governance and risk
+- AI safety
+- AI policy and regulation
 
 ## Career
 
