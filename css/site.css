@@ -257,3 +257,14 @@ h1 {
   .row { font-size: 19px; }
   .foot { flex-direction: column; }
 }
+
+/* ---------- Work chapters, stacked (phone and tablet) ----------
+   When chapters stack, the rule sits above each picture, so a picture and
+   its own text read as one block. */
+@media (max-width: 1099px) {
+  .chapters { gap: 44px 27px; }
+  .chapter { padding-top: 28px; border-top: 1px solid var(--rule); }
+  .chapter .cloud { margin-bottom: 16px; }
+  .years { padding-top: 0; border-top: 0; }
+  .org { padding-top: 20px; }
+}
