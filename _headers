@@ -22,3 +22,10 @@
 
 /brand/*
   X-Robots-Tag: noindex
+
+# The pages.dev address is a copy of the site; keep it out of search results.
+https://amithash-com.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:preview.amithash-com.pages.dev/*
+  X-Robots-Tag: noindex
