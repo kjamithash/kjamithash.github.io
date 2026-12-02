@@ -22,7 +22,7 @@ Amithash Kankanallu helps large organisations adopt artificial intelligence and 
 ## Projects
 
 - [AI Safety Tracker](https://aisafetytracker.com): the rules, research and incidents of AI safety, in one place
-- [Mental Models Daily](https://mentalmodelsdaily.com): a podcast, one mental model a day
+- [Mental Models Daily](https://mentalmodelsdaily.com): 365 mental models for clearer decisions, as a daily model, a podcast, books and a card deck
 
 ## Contact
 
