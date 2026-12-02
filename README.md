@@ -4,8 +4,7 @@ The personal site of Amithash Kankanallu: one static page. Plain HTML, CSS and o
 JavaScript module, with no framework, no build step and no third-party requests.
 Cloudflare Pages serves it from the root of the default branch, with no build command.
 `_headers` sets the security and caching headers. The domain's DNS is on Cloudflare, with `www` redirected to the root.
-(`CNAME` and `.nojekyll` remain only until GitHub Pages is switched off, which should wait
-until the nameserver change of 2 December 2026 has spread everywhere.)
+GitHub Pages is switched off for this repository.
 
 ```
 index.html        the page; all text is here, including the link rows
