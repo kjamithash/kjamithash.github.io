@@ -7,16 +7,34 @@ const FS = `precision mediump float;
 varying vec2 v;
 uniform sampler2D img, dep;
 uniform vec2 tilt, res;
-uniform float show, time;
+uniform float show, time, kind, anim;
 float hash(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
 void main(){
-  float d = texture2D(dep, v).r - .5;
-  d = texture2D(dep, v - d * tilt).r - .5;
-  vec2 uv = v - d * tilt;
+  vec2 w = v;
+  float ring = 0., rho = 0.;
+  if (kind > 2.5) {
+    // car: the scan rings on the ground stay put and pulse; the car eases forward and back
+    vec2 q = (v - vec2(.5, .686)) / vec2(.494, .138);
+    rho = length(q);
+    // only the near half and the far ends of the rings show; the rest is hidden behind the car
+    ring = smoothstep(.80, .84, rho) * (1. - smoothstep(1.04, 1.08, rho)) * max(smoothstep(-.05, .1, q.y), smoothstep(.84, .9, abs(q.x)));
+    w += vec2(-.995, .1) * .006 * sin(time * .9) * (1. - ring) * anim;
+  }
+  float d = texture2D(dep, w).r - .5;
+  d = texture2D(dep, w - d * tilt).r - .5;
+  vec2 uv = w - d * tilt;
   float r = texture2D(img, uv).r;
   float ink = clamp((0.972 - r) / 0.925, 0., 1.);
   float n = hash(floor(uv * res / 2.5));
   ink *= 1. + .12 * sin(time * 1.1 + n * 6.2832);
+  if (kind > 2.5) ink *= mix(1., .5 + .8 * (.5 + .5 * sin(time * 1.6 - rho * 26.)), ring * anim);
+  if (kind > 1.5 && kind < 2.5) {
+    // watch: a beat travels along the heart trace on the screen
+    float x = (uv.x - .285) / .205;
+    float box = step(0., x) * step(x, 1.) * step(.34, uv.y) * step(uv.y, .555);
+    float beat = exp(-pow((x - (fract(time * .42) * 1.5 - .25)) / .17, 2.));
+    ink *= mix(1., .45 + 1.25 * beat, box * smoothstep(.22, .5, ink) * anim);
+  }
   float a = clamp(ink, 0., 1.) * smoothstep(n - .2, n + .2, show * 1.4 - .2);
   gl_FragColor = vec4(vec3(0.0392, 0.1843, 0.6196) * a, a);
 }`;
@@ -62,10 +80,11 @@ function draw(c, now) {
   if (c.t0 === null) c.t0 = now;
   const show = still ? 1 : Math.min(1, (now - c.t0) / 1800);
   const a = now / 1000 * 0.62 + c.phase;
-  const amp = still ? 0 : 0.05 * (0.4 + 0.6 * show);
+  const amp = still || c.fixed ? 0 : 0.036 * (0.4 + 0.6 * show);
   gl.uniform2f(c.u.tilt, amp * Math.sin(a), amp * 0.32 * Math.sin(a * 0.7 + 1.3));
   gl.uniform1f(c.u.show, show);
   gl.uniform1f(c.u.time, still ? 0 : now / 1000);
+  gl.uniform1f(c.u.anim, still ? 0 : show);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 }
@@ -97,11 +116,13 @@ async function start(el, index) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
   const loc = gl.getAttribLocation(prog, "p");
   gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const u = {}; for (const k of ["img", "dep", "tilt", "res", "show", "time"]) u[k] = gl.getUniformLocation(prog, k);
+  const u = {}; for (const k of ["img", "dep", "tilt", "res", "show", "time", "kind", "anim"]) u[k] = gl.getUniformLocation(prog, k);
   gl.clearColor(0, 0, 0, 0);
   texture(gl, 1, depth);
   gl.uniform1i(u.img, 0); gl.uniform1i(u.dep, 1);
-  const c = { el, canvas, gl, u, image, w: 0, h: 0, tex: null, t0: null, phase: index * 1.7, visible: false, ready: false };
+  // The portrait never moves; the car eases along its own length instead of turning.
+  gl.uniform1f(u.kind, { portrait: 1, watch: 2, car: 3 }[name] || 0);
+  const c = { el, canvas, gl, u, image, w: 0, h: 0, tex: null, t0: null, phase: index * 1.7, fixed: name === "portrait" || name === "car", visible: false, ready: false };
   size(c);
   c.ready = true;
   clouds.push(c);
