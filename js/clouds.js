@@ -3,13 +3,17 @@
 
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 const VS = "attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
-const FS = `precision mediump float;
+const FS = `#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 v;
 uniform sampler2D img, dep;
 uniform vec2 tilt, res;
 uniform float show, time, kind, anim;
 uniform vec3 mouse;
-float hash(vec2 q){ return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+float hash(vec2 q){ vec3 p = fract(vec3(q.xyx) * .1031); p += dot(p, p.yzx + 33.33); return fract((p.x + p.y) * p.z); }
 void main(){
   vec2 w = v;
   float ring = 0., rho = 0.;
@@ -19,25 +23,29 @@ void main(){
     rho = length(q);
     // only the near half and the far ends of the rings show; the rest is hidden behind the car
     ring = smoothstep(.80, .84, rho) * (1. - smoothstep(1.04, 1.08, rho)) * max(smoothstep(-.05, .1, q.y), smoothstep(.84, .9, abs(q.x)));
-    w += vec2(-.995, .1) * .006 * sin(time * .9) * (1. - ring) * anim;
+    w += vec2(-.995, .1) * .006 * sin(mod(time * .9, 6.2832)) * (1. - ring) * anim;
   }
   // pointer: dots near it are nudged outward and shimmer more (the portrait only shimmers)
   vec2 dm = (v - mouse.xy) * vec2(res.x / res.y, 1.);
   float near = exp(-dot(dm, dm) / .03) * mouse.z;
-  if (kind < .5 || kind > 1.5) w -= normalize(dm + 1e-5) / vec2(res.x / res.y, 1.) * .016 * near * (1. - ring);
+  if ((kind < .5 || kind > 1.5) && near > .001) w -= dm / max(length(dm), .001) / vec2(res.x / res.y, 1.) * .016 * near * (1. - ring);
   float d = texture2D(dep, w).r - .5;
   d = texture2D(dep, w - d * tilt).r - .5;
   vec2 uv = w - d * tilt;
   float r = texture2D(img, uv).r;
   float ink = clamp((0.972 - r) / 0.925, 0., 1.);
   float n = hash(floor(uv * res / 2.5));
-  ink *= 1. + (.12 + .10 * near) * sin(time * 1.1 + n * 6.2832 + near * 2.5);
-  if (kind > 2.5) ink *= mix(1., .12 + 1.9 * pow(.5 + .5 * sin(time * 2.1 - rho * 30.), 2.), ring * anim);
+  ink *= 1. + (.12 + .10 * near) * sin(mod(time * 1.1, 6.2832) + n * 6.2832 + near * 2.5);
+  if (kind > 2.5 && ring > 0.) {
+    float wave = .5 + .5 * sin(mod(time * 2.1, 6.2832) - rho * 30.);
+    ink *= mix(1., .12 + 1.9 * wave * wave, ring * anim);
+  }
   if (kind > 1.5 && kind < 2.5) {
     // watch: a beat travels along the heart trace on the screen
     float x = (uv.x - .285) / .205;
     float box = step(0., x) * step(x, 1.) * step(.34, uv.y) * step(uv.y, .555);
-    float beat = exp(-pow((x - (fract(time * .42) * 1.5 - .25)) / .17, 2.));
+    float bx = (x - (fract(time * .42) * 1.5 - .25)) / .17;
+    float beat = exp(-bx * bx);
     ink *= mix(1., .45 + 1.25 * beat, box * smoothstep(.22, .5, ink) * anim);
   }
   float a = clamp(ink, 0., 1.) * smoothstep(n - .2, n + .2, show * 1.4 - .2);
@@ -97,6 +105,15 @@ function draw(c, now) {
   gl.uniform1f(c.u.anim, still ? 0 : show);
   gl.clear(gl.COLOR_BUFFER_BIT);
   gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  if (show >= 1 && !c.checked) {
+    // Safety net: if this device draws the cloud empty, show the still image instead.
+    c.checked = true;
+    const px = new Uint8Array(c.w * c.h * 4);
+    gl.readPixels(0, 0, c.w, c.h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    let inked = 0;
+    for (let i = 3; i < px.length; i += 16) if (px[i] > 40) inked++;
+    if (inked < px.length / 16 * 0.01) { c.ready = false; c.el.classList.remove("live"); }
+  }
 }
 
 function frame(now) {
@@ -132,7 +149,7 @@ async function start(el, index) {
   gl.uniform1i(u.img, 0); gl.uniform1i(u.dep, 1);
   // The portrait never moves; the car eases along its own length instead of turning.
   gl.uniform1f(u.kind, { portrait: 1, watch: 2, car: 3 }[name] || 0);
-  const c = { el, canvas, gl, u, image, w: 0, h: 0, tex: null, t0: null, phase: index * 1.7, fixed: name === "portrait" || name === "car", over: false, m: 0, px: 0.5, py: 0.5, tx: 0.5, ty: 0.5, visible: false, ready: false };
+  const c = { el, canvas, gl, u, image, w: 0, h: 0, tex: null, t0: null, phase: index * 1.7, fixed: name === "portrait" || name === "car", checked: false, over: false, m: 0, px: 0.5, py: 0.5, tx: 0.5, ty: 0.5, visible: false, ready: false };
   size(c);
   c.ready = true;
   clouds.push(c);
@@ -145,7 +162,7 @@ async function start(el, index) {
   canvas.addEventListener("webglcontextlost", () => { c.ready = false; el.classList.remove("live"); });
   new IntersectionObserver((entries) => {
     c.visible = entries[entries.length - 1].isIntersecting;
-    if (c.visible) { draw(c, performance.now()); el.classList.add("live"); kick(); }
+    if (c.visible && c.ready) { draw(c, performance.now()); el.classList.add("live"); kick(); }
   }, { rootMargin: "80px" }).observe(el);
 }
 
