@@ -1,15 +1,16 @@
 # Amithash Kankanallu
 
-> Engineer turned executive working across AI strategy, enterprise AI enablement, AI governance and risk, AI safety, and AI policy and regulation in global banking, based in London. Creator of the AI Safety Tracker. "Signal over noise. In machines and in minds."
+> London-based AI executive and technologist working on AI strategy, enterprise AI enablement, AI safety, governance and policy. Creator of the AI Safety Tracker. "Signal over noise. In machines and in minds."
 
-Amithash Kankanallu helps large organisations adopt artificial intelligence and stay in control of it. He is an engineer first: a decade building machine learning systems for perception (sensor fusion, LiDAR, computer vision), and a US patent in sensor fusion. He works on the technical questions of AI safety, from model misalignment to the control of agentic AI, as well as the strategic ones.
+Amithash Kankanallu (in patent records: Amithash Kankanallu Jagadish) began as an engineer building intelligent systems at Bosch and Astroscale: sensor fusion, LiDAR perception for automated driving and computer vision in orbit. He is a named inventor on two granted US patents (US11112861B2, sensor fusion; US12257477B2, swim motion analytics). At JPMorgan Chase he led AI governance and enablement at enterprise scale, spanning generative AI, agentic AI, risk and regulation, and he works with regulators and industry forums on AI governance.
 
 ## Areas of work
 
 - AI strategy
 - Enterprise AI enablement
+- AI safety and safeguards
 - AI governance and risk
-- AI safety
+- Agentic AI
 - AI policy and regulation
 
 ## Career
