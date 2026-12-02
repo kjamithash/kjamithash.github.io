@@ -2,13 +2,19 @@
 
 The personal site of Amithash Kankanallu: one static page. Plain HTML, CSS and one
 JavaScript module, with no framework, no build step and no third-party requests.
-GitHub Pages serves it from the root of the default branch (`CNAME` = `amithash.com`,
-`.nojekyll` turns off Jekyll).
+Cloudflare Pages serves it from the root of the default branch, with no build command.
+`_headers` sets the security and caching headers. (`CNAME` and `.nojekyll` remain only until
+GitHub Pages is switched off.)
 
 ```
 index.html        the page; all text is here, including the link rows
 css/site.css      styles, plus the static pattern tiles used without JavaScript
 js/site.js        the scroll animation on the stage (canvas)
+js/clouds.js      the moving point clouds (WebGL, still-image fallback)
+js/boot.js        marks the page as script-capable before first paint
+_headers          Cloudflare Pages response headers (security policy, caching)
+robots.txt        open to every crawler; sitemap.xml and llms.txt sit beside it
+brand/            brand guidelines, logo files and social covers
 links.json        the link rows
 fonts/            Jost, DM Sans, DM Mono (SIL OFL, see fonts/OFL-NOTE.txt)
 img/              portrait (JPEG and WebP, 1x and 2x) and the share image og.png

@@ -1,0 +1,23 @@
+# Amithash Kankanallu
+
+> Engineer turned executive working on AI safety, AI governance and responsible AI in global banking, based in London. Creator of the AI Safety Tracker. "Signal over noise. In machines and in minds."
+
+Amithash Kankanallu leads AI governance and safety work in global banking. Before that he spent a decade building machine perception.
+
+## Career
+
+- 2022 to 2026: AI strategy, enablement and governance across a global bank (JPMorgan Chase)
+- 2021 to 2022: Computer vision for removing orbital debris (Astroscale Ltd)
+- 2019 to 2021: LiDAR perception for automated driving (Robert Bosch GmbH)
+- 2012 to 2018: Motion sensing for wearables and phones (Bosch Sensortec GmbH)
+
+## Projects
+
+- [AI Safety Tracker](https://aisafetytracker.com): the rules, research and incidents of AI safety, in one place
+- [Mental Models Daily](https://mentalmodelsdaily.com): a podcast, one mental model a day
+
+## Contact
+
+- Website: https://amithash.com/
+- Email: amithash@amithash.com
+- LinkedIn: https://www.linkedin.com/in/amithash

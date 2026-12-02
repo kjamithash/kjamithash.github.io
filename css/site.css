@@ -143,6 +143,13 @@ h1 {
 .cloud.live img { opacity: 0; }
 .cloud.live canvas { opacity: 1; }
 
+/* ---------- About ---------- */
+
+.about { position: relative; z-index: 1; padding: 96px var(--pad) 0; background: var(--whitewash); color: var(--aegean); display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 28px 64px; align-items: start; }
+.about .label { grid-column: 1 / -1; }
+.lede { font-family: "Jost", system-ui, sans-serif; font-weight: 300; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -0.01em; max-width: 14em; }
+.about-text { display: grid; gap: 18px; max-width: 34em; font-size: 17px; line-height: 1.6; color: var(--slate); padding-top: 6px; }
+
 /* ---------- Work ---------- */
 
 .work { position: relative; z-index: 1; padding: 96px var(--pad) 80px; background: var(--whitewash); color: var(--aegean); }
@@ -244,6 +251,8 @@ h1 {
 @media (max-width: 719px) {
   .tagline { font-size: 18px; }
   .contact { flex-direction: column; align-items: stretch; }
+  .about { grid-template-columns: minmax(0, 1fr); padding-top: 72px; }
+  .about-text { font-size: 16px; }
   .chapters { grid-template-columns: minmax(0, 1fr); }
   .chapter .cloud { max-width: 360px; }
   .org { padding-top: 20px; }
@@ -268,3 +277,9 @@ h1 {
   .years { padding-top: 0; border-top: 0; }
   .org { padding-top: 20px; }
 }
+
+/* ---------- Not found ---------- */
+
+.lost { background: var(--whitewash); }
+.lost-main { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; gap: 24px; padding: var(--pad); color: var(--aegean); }
+.lost-main .email { font-size: clamp(24px, 4vw, 40px); }
