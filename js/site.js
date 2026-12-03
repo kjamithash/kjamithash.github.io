@@ -1,8 +1,8 @@
 // amithash.com: the stage animation.
-// The page is complete without this file. It adds the scroll-driven drawing:
-// noise settles into a dot grid, white lines weave lozenges through it, a gold check
-// completes them. Every frame is a pure function of scroll progress p (plus a slow
-// ambient drift while the points are still noise), so scrolling back reverses it.
+// The page is complete without this file. It adds the drawing, which plays once by itself
+// when the page loads: noise settles into a dot grid, white lines weave lozenges through it,
+// a gold check completes them, and the three cities light up along the way.
+// Every frame is a pure function of progress p (plus a slow drift while the points are noise).
 
 const root = document.documentElement;
 const wrap = document.querySelector(".stage-wrap");
@@ -19,6 +19,8 @@ const CITY_AT = [0.36, 0.62, 0.82];
 const NOISE_END = 0.12, SETTLE_END = 0.40, LINES_END = 0.66, GOLD_END = 0.86;
 const WAVE_POINTS = 1.5;   // stagger of the settling wave
 const WAVE_LINES = 3;      // stagger of the line and gold reveals
+const HOLD = 900;          // ms of drifting noise before the drawing starts
+const RUN = 10500;         // ms from noise to the finished pattern
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -55,7 +57,7 @@ function metrics() {
 const state = {
   w: 0, h: 0, dpr: 1, m: null, points: [], lozenges: [],
   start: performance.now(), lastWeave: "", lastPoints: "", lit: -1,
-  onScreen: true, raf: 0, ready: false,
+  onScreen: true, raf: 0, ready: false, done: false,
 };
 
 function layout() {
@@ -127,11 +129,9 @@ function layout() {
   state.lozenges = lozenges;
 }
 
-function progress() {
+function progress(now) {
   if (reducedMotion.matches) return 1;
-  const r = wrap.getBoundingClientRect();
-  const run = wrap.offsetHeight - stage.offsetHeight;
-  return run > 0 ? clamp(-r.top / run) : 1;
+  return clamp((now - state.start - HOLD) / RUN);
 }
 
 function drawWeave(p) {
@@ -237,7 +237,8 @@ function setCities(p) {
 }
 
 function render(now) {
-  const p = progress();
+  const p = progress(now);
+  state.done = p >= 1;
   drawWeave(p);
   drawPoints(p, now);
   setCities(p);
@@ -253,7 +254,7 @@ function frame(now) {
   schedule();
 }
 function schedule() {
-  if (state.raf || !state.onScreen || document.hidden || reducedMotion.matches) return;
+  if (state.raf || state.done || !state.onScreen || document.hidden || reducedMotion.matches) return;
   state.raf = requestAnimationFrame(frame);
 }
 function stop() {

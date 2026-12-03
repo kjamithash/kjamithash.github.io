@@ -105,7 +105,11 @@ ol { margin: 0; padding: 0; list-style: none; }
   background: radial-gradient(closest-side, rgba(10, 47, 158, 0.9), rgba(10, 47, 158, 0.846) 60%, rgba(10, 47, 158, 0));
 }
 
-.stage-top { position: relative; z-index: 2; display: flex; justify-content: flex-end; }
+.stage-top { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; }
+.mark { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.mark svg { display: block; height: 34px; width: auto; }
+.mark:hover { opacity: 0.75; }
+.fade-mark { left: calc(var(--pad) - 70px); top: 2px; width: 190px; height: 120px; background: radial-gradient(closest-side, rgba(10, 47, 158, 0.9), rgba(10, 47, 158, 0.846) 60%, rgba(10, 47, 158, 0)); }
 .nav { display: flex; gap: clamp(18px, 2.4vw, 32px); color: var(--white); }
 .nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .nav a:hover { opacity: 0.75; }
@@ -122,11 +126,9 @@ h1 {
 .cities { display: flex; flex-wrap: wrap; gap: 14px; color: var(--white); }
 .cities .sep { opacity: 0.45; }
 
-/* Animated version: a 400vh runway with the stage pinned to the top. */
+/* Animated version: the drawing plays by itself on load. */
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .js .stage-wrap { height: 400vh; }
-  .js .stage { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
   /* Taller than the stage, so the pattern still fills the screen when a phone toolbar collapses. */
   .js .art { bottom: auto; height: 100vh; height: max(100%, 100lvh); background-image: none; }
   .js .city { opacity: 0.45; transition: opacity 0.6s ease; }
